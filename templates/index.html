@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Image Gallery</h1>
+        <p>Upload an image and it will appear on this page.</p>
+      </header>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <ul class="messages">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+
+      <form class="upload-form" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+        <label for="image">Choose image</label>
+        <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp" required />
+        <button type="submit">Upload</button>
+      </form>
+
+      <section>
+        <h2>Uploaded images</h2>
+        {% if images %}
+          <div class="gallery">
+            {% for image in images %}
+              <figure>
+                <img src="{{ url_for('uploaded_file', filename=image) }}" alt="{{ image }}" />
+                <figcaption>{{ image }}</figcaption>
+              </figure>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="empty">No images uploaded yet.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
